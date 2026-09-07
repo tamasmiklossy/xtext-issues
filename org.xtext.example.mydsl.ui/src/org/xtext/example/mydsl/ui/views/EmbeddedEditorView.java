@@ -45,6 +45,7 @@ public class EmbeddedEditorView extends ViewPart {
 				.readOnly()
 				.showErrorAndWarningAnnotations()
 				.showLineNumbers()
+				.showOverviewRuler()
 				.withParent(parent);
 
 		// Seed the editor with the file's current content.
