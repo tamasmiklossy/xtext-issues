@@ -1,0 +1,7 @@
+/bin
+/test-bin
+/target
+/src-gen
+/xtend-gen
+/model/generated
+plugin.xml_gen
