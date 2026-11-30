@@ -2,11 +2,14 @@ package org.xtext.example.mydsl.ui.views;
 
 
 import org.eclipse.emf.common.util.URI;
+import org.eclipse.jface.resource.JFaceResources;
 import org.eclipse.jface.text.IDocument;
+import org.eclipse.jface.text.codemining.ICodeMiningProvider;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.ui.part.ViewPart;
 import org.eclipse.xtext.resource.XtextResource;
 import org.eclipse.xtext.resource.XtextResourceSet;
+import org.eclipse.xtext.ui.editor.XtextSourceViewer;
 import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditor;
 import org.eclipse.xtext.ui.editor.embedded.IEditedResourceProvider;
 import org.xtext.example.mydsl.ui.internal.MydslActivator;
@@ -55,6 +58,15 @@ public class EmbeddedEditorView extends ViewPart {
 				DSL_TEXT,  // editable middle region (pre-populated)
 				"",       // suffix  – invisible, read-only region below
 				false);   // insertLineBreaks between sections
+
+
+		// add codemining support
+		XtextSourceViewer viewer = embeddedEditor.getViewer();
+		ICodeMiningProvider codeMiningProvider = injector.getInstance(ICodeMiningProvider.class);
+		viewer.setCodeMiningProviders(new ICodeMiningProvider[]{ codeMiningProvider });
+
+		// Use the same font as regular Eclipse text editors
+		viewer.getTextWidget().setFont(JFaceResources.getFont(JFaceResources.TEXT_FONT));
 
 		triggerValidation(embeddedEditor.getDocument());
 	}
